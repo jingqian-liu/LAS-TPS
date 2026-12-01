@@ -7,10 +7,10 @@ deterministic bias force, the policy defines a distribution over forces, which i
 exploration and makes training more robust to random initialisation.
 The two policies in the paper are both included; choose between them with `--method`:
 
-| `--method` | Name | Policy | 
-|---|---|---|
-| `fs` | **FS-TPS** (force-distribution TPS) | Network outputs mean and log-std of a Gaussian over the bias force; force = mean + eps·std | 
-| `las` | **LaS-TPS** (latent-space TPS) | Variational information bottleneck: encoder → `q(z|x)`, sample `z`, decoder → bias force | 
+| `method` | Name | 
+|---|---|
+| `fs` | **FS-TPS** (force-distribution TPS) | 
+| `las` | **LaS-TPS** (latent-space TPS) | 
 
 Both are trained with a trajectory-balance objective (as in
 [Seong et al., ICLR 2025](https://arxiv.org/abs/2405.19961)) plus the regulariser.
@@ -24,20 +24,19 @@ conda activate stochastic-tps
 ## Usage
 Run everything from the repository root.
 
-**Training** (outputs go to `results/<date>/`)
+**Training** 
 ```
 bash scripts/train/fs_tps.sh  [SEED] [SAVE_POLICY]
 bash scripts/train/las_tps.sh [SEED] [SAVE_POLICY]
-bash scripts/train/seeds.sh {fs|las} [SAVE_POLICY]   # all seeds, sequentially
 ```
 
-**Sampling** (64 paths into `sample/<method>_tps_<seed>/aldp/force/positions/`)
+**Sampling** 
 ```
 bash scripts/sample/fs_tps.sh  [SEED]
 bash scripts/sample/las_tps.sh [SEED]
 ```
 
-**Evaluation** (RMSD, THP, ETS and `paths.png`)
+**Evaluation** (RMSD, THP, ETS)
 ```
 bash scripts/eval/aldp.sh sample/las_tps_72831
 ```
