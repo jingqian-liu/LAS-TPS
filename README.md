@@ -12,7 +12,7 @@ The two policies in the paper are both included; choose between them with `--met
 | `las` | **LaS-TPS** (latent-space TPS) | 
 
 <p align="center">
-  <img src="comparison_rollout.png" alt="Robustness of FS-TPS and LaS-TPS" width="800" height="400">
+  <img src="comparison_rollout.png" alt="Robustness of FS-TPS and LaS-TPS">
 </p>
 
 
