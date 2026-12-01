@@ -6,14 +6,18 @@ We learn **stochastic control policies** for transition path sampling: instead o
 deterministic bias force, the policy defines a distribution over forces, which improves
 exploration and makes training more robust to random initialisation.
 The two policies in the paper are both included; choose between them with `--method`:
-
 | `method` | Name | 
 |---|---|
 | `fs` | **FS-TPS** (force-distribution TPS) | 
 | `las` | **LaS-TPS** (latent-space TPS) | 
 
-Both are trained with a trajectory-balance objective (as in
-[Seong et al., ICLR 2025](https://arxiv.org/abs/2405.19961)) plus the regulariser.
+<p align="center">
+  <img src="comparison_rollout.pdf" alt="Robustness of FS-TPS and LaS-TPS" width="1000" height="400">
+</p>
+
+
+FS/LAS-TPS and code is based on previous work (as in
+[Seong et al., ICLR 2025](https://arxiv.org/abs/2405.19961)) 
 
 ## Installation
 ```
@@ -67,15 +71,5 @@ If you use this code, please cite our paper:
   author={Liu, Jingqian and Wang, Yu-Hsiang and Qu, Yanru and Liu, Ge},
   journal={arXiv preprint arXiv:2608.13800},
   year={2026}
-}
-```
-
-We also build on the trajectory-balance training of:
-```bibtex
-@article{seong2024transition,
-  title={Transition Path Sampling with Improved Off-Policy Training of Diffusion Path Samplers},
-  author={Seong, Kiyoung and Park, Seonghyun and Kim, Seonghwan and Kim, Woo Youn and Ahn, Sungsoo},
-  journal={arXiv preprint arXiv:2405.19961},
-  year={2024}
 }
 ```
