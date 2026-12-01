@@ -7,10 +7,10 @@ deterministic bias force, the policy defines a distribution over forces, which i
 exploration and makes training more robust to random initialisation.
 The two policies in the paper are both included; choose between them with `--method`:
 
-| `--method` | Name | Policy | Regulariser |
+| `--method` | Name | Policy | 
 |---|---|---|---|
-| `fs` | **FS-TPS** (force-distribution TPS) | Network outputs mean and log-std of a Gaussian over the bias force; force = mean + eps·std | Entropy bonus, `-entropy_coef · (T/300) · H` |
-| `las` | **LaS-TPS** (latent-space TPS) | Variational information bottleneck: encoder → `q(z|x)`, sample `z`, decoder → bias force | `beta · KL(q(z|x) ‖ N(0, I))` |
+| `fs` | **FS-TPS** (force-distribution TPS) | Network outputs mean and log-std of a Gaussian over the bias force; force = mean + eps·std | 
+| `las` | **LaS-TPS** (latent-space TPS) | Variational information bottleneck: encoder → `q(z|x)`, sample `z`, decoder → bias force | 
 
 Both are trained with a trajectory-balance objective (as in
 [Seong et al., ICLR 2025](https://arxiv.org/abs/2405.19961)) plus the regulariser.
