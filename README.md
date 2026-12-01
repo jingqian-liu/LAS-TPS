@@ -8,7 +8,7 @@ exploration and makes training more robust to random initialisation.
 The two policies in the paper are both included; choose between them with `--method`:
 
 | `--method` | Name | Policy | 
-|---|---|---|---|
+|---|---|---|
 | `fs` | **FS-TPS** (force-distribution TPS) | Network outputs mean and log-std of a Gaussian over the bias force; force = mean + eps·std | 
 | `las` | **LaS-TPS** (latent-space TPS) | Variational information bottleneck: encoder → `q(z|x)`, sample `z`, decoder → bias force | 
 
